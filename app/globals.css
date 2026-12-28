@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
+  --color-paper: #ffffff;
+  --color-ink: #171717;
+  --color-muted: #66645f;
+  --color-line: #e6e4df;
+  --color-wash: #f7f6f3;
+  --color-gold: #d0a61c;
+}
+
+@layer base {
+  body { background: var(--color-paper); color: var(--color-ink); -webkit-font-smoothing: antialiased; }
+  :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
+  button { cursor: pointer; }
+  h1 { font-size: clamp(2.25rem, 6vw, 3.75rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1.05; }
+}
+
+@layer components {
+  .shell { width: 100%; max-width: 68rem; margin-inline: auto; padding-inline: 1.25rem; }
+  .btn { display: inline-flex; min-height: 2.75rem; align-items: center; justify-content: center; padding: 0 1.25rem;
+    border: 1px solid var(--color-ink); border-radius: 4px; font-weight: 500; transition: background-color .2s, color .2s; }
+  .btn-solid { background: var(--color-ink); color: var(--color-paper); }
+  .btn-solid:hover { background: #3a3a3a; }
+  .btn:not(.btn-solid):hover { background: var(--color-wash); }
+
+  /* Height animation without measuring: 0fr to 1fr */
+  .collapse-y { display: grid; grid-template-rows: 0fr; visibility: hidden;
+    transition: grid-template-rows .35s cubic-bezier(.22,1,.36,1), visibility .35s; }
+  .collapse-y > div { overflow: hidden; }
+  .collapse-y[data-open="true"] { grid-template-rows: 1fr; visibility: visible; }
+
+  .page-enter { animation: fade .3s ease-out; }
+  .appear { animation: rise .35s cubic-bezier(.22,1,.36,1); }
+  .skeleton { background: linear-gradient(90deg, var(--color-wash) 30%, var(--color-line) 50%, var(--color-wash) 70%);
+    background-size: 300% 100%; animation: shimmer 1.4s linear infinite; }
+}
+
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
